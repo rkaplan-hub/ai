@@ -58,6 +58,15 @@ microseconds are available under the same metadata prefix. Prometheus exports
 bounded outcome labels. No prompt, request ID, or session ID is a metric label.
 Do not enable prompt-body logging when collecting benchmark receipts.
 
+With OpenTelemetry enabled, the request trace includes `semantic_classify`.
+The span records the verified classifier, model, and taxonomy revisions.
+Ranked results include the top label and raw margin. `classify_ms` measures the
+classifier attempt, including queue time. The downstream complexity policy
+records `degrade_reason` on the same span when it evaluates the result.
+The telemetry contains no prompt content. Run the
+[collector test](../architecture/semantic-pipeline.md#verification) to check
+the trace and access log against the pinned model.
+
 Run `make test-embedded-classifier` for the named producer and native scheduler
 suites. For real-model filter checks, set `EMBEDDED_CLASSIFIER_MODEL_DIR` to
 the verified fixture and run the ignored `real_model_filter_and_reload` test
